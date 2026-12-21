@@ -91,14 +91,16 @@
             </div>
           </dl>
         </div>
-        <!-- Gambar ilustrasi gudang (SVG) -->
-        <div class="relative">
-            <div id="heroSlider" class="relative overflow-hidden rounded-3xl shadow-xl ring-8 ring-brand-100 aspect-[5/4] bg-brand-100"
-            aria-roledescription="carousel" aria-label="Foto gudang">
-            <div id="heroDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 drop-shadow"></div>
-              <img src="assets/img/foto gudang 1.jpg" alt="Gudang dengan rak barang dan robot pengangkut" class="min-w-full h-full object-cover" />
-              <img src="assets/img/foto gudang 2.jpg" alt="Lorong rak gudang penuh barang" class="min-w-full h-full object-cover" />
-              <img src="assets/img/foto gudang 3.jpg" alt="Pekerja gudang memindahkan barang ke rak" class="min-w-full h-full object-cover" />
+        <!-- Gambar ilustrasi gudang -->
+      <div class="relative">
+        <div id="heroSlider" class="relative overflow-hidden rounded-3xl shadow-xl ring-8 ring-brand-100 aspect-[5/4] bg-brand-100"
+          aria-roledescription="carousel" aria-label="Foto gudang">
+          <div id="heroTrack" class="flex h-full transition-transform duration-500 ease-out">
+            <img src="assets/img/foto gudang 1.jpg" alt="Gudang dengan rak barang dan robot pengangkut" class="min-w-full shrink-0 h-full object-cover" />
+            <img src="assets/img/foto gudang 2.jpg" alt="Lorong rak gudang penuh barang" class="min-w-full shrink-0 h-full object-cover" />
+            <img src="assets/img/foto gudang 3.jpg" alt="Pekerja gudang memindahkan barang ke rak" class="min-w-full shrink-0 h-full object-cover" />
+            </div>
+            <div id="heroDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 drop-shadow">
             </div>
             <button id="heroPrev" type="button"
               class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-slate-800 shadow hover:bg-white"
