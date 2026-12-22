@@ -1,13 +1,4 @@
 /* Penyimpanan data prototype Sistem Informasi Manajemen Gudang dan Distribusi Barang*/
-
-/* ----------------------------------------------------------
-   SINKRONISASI ANTAR PERANGKAT (opsional)
-   Isi dengan URL Firebase Realtime Database agar data admin
-   dan petugas tersinkron di semua browser/perangkat, contoh:
-     'https://nama-project-default-rtdb.asia-southeast1.firebasedatabase.app'
-   Kosongkan ('') untuk mode lokal: data hanya ada di browser ini.
-   Langkah lengkap ada di README.md (bagian "Sinkronisasi Data").
-   ---------------------------------------------------------- */
 const WMS_REMOTE_URL = '';
 
 const COLLECTIONS = ['supplier', 'barang', 'masuk', 'keluar', 'distribusi', 'users'];

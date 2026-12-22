@@ -21,7 +21,7 @@ Alur pengerjaan: wireframe → prototype Figma → web final.
 
 ## Cara Menjalankan
 
-1. Buka `index.html` melalui browser (atau akses lewat link GitHub Pages jika sudah aktif). Koneksi internet diperlukan karena beberapa library seperti Tailwind CSS, AdminLTE, Chart.js, dan Font Awesome dipanggil lewat CDN.
+1. Buka `index.html` melalui browser. Koneksi internet diperlukan karena beberapa library seperti Tailwind CSS, AdminLTE, Chart.js, dan Font Awesome dipanggil lewat CDN. Ataupun bisa membukanya menggunakan link vercel berikut ini https://inventa-uas.vercel.app/
 2. Untuk masuk ke halaman admin, klik **Masuk** lalu gunakan akun demo:
    - **Admin:** `admin` / `admin123`
    - **Petugas Gudang:** `gudang` / `gudang123`
@@ -61,23 +61,6 @@ Halaman `register.html` memungkinkan pengunjung membuat akun sendiri.
 - Data yang tidak sesuai (supplier berbeda dengan supplier barang) ditolak saat disimpan.
 - Pada **Barang Keluar**, transaksi ditolak jika stok tidak mencukupi.
 
-## Sinkronisasi Data Antar Perangkat
-
-`localStorage` terkunci per browser, sehingga data yang diubah Admin di satu perangkat tidak terlihat oleh Petugas di perangkat lain. Untuk berbagi data, aplikasi dapat memakai **Firebase Realtime Database** (gratis, tanpa kode server):
-
-1. Buka [console.firebase.google.com](https://console.firebase.google.com), buat project baru (Google Analytics boleh dimatikan).
-2. Menu **Build → Realtime Database → Create Database**, pilih lokasi (mis. Singapore), lalu pilih **Start in test mode**.
-3. Buka tab **Rules**, ganti isinya dengan kode berikut lalu **Publish** (agar tidak kedaluwarsa dalam 30 hari):
-   ```json
-   { "rules": { ".read": true, ".write": true } }
-   ```
-4. Salin URL database dari tab **Data** (bentuknya `https://nama-project-default-rtdb.<wilayah>.firebasedatabase.app`).
-5. Buka `assets/js/data.js`, tempel URL tersebut ke `const WMS_REMOTE_URL = '...';`, lalu deploy ulang (mis. push ke GitHub Pages).
-
-Cara kerja: saat halaman dibuka, data diambil dari server; setiap perubahan (termasuk akun baru dari halaman Daftar) dikirim ke server; halaman admin memeriksa server tiap 10 detik dan memuat ulang otomatis bila ada perubahan dari perangkat lain (tidak saat form sedang terbuka). Lencana **Tersinkron** / **Offline (data lokal)** tampil di topbar. Saat pertama kali dipakai, server diisi data awal (akun `admin` dan `gudang` ikut dibuat). Jika `WMS_REMOTE_URL` dikosongkan atau server tidak terjangkau, aplikasi tetap berjalan dengan data lokal.
-
-Batasan: bila dua orang mengubah koleksi yang sama (mis. data barang) pada saat bersamaan, perubahan yang terakhir disimpan yang menang. Dengan aturan di atas, siapa pun yang mengetahui URL database dapat membaca dan menulis data (termasuk password user yang tidak di-hash), jadi gunakan hanya untuk demo dan jangan memakai password asli.
-
 ## Struktur Folder
 
 ```
@@ -93,7 +76,6 @@ inventa-app/
 │   └── js/
 │       ├── data.js     Penyimpanan data (localStorage) dan data awal
 │       └── admin.js    Layout, autentikasi, hak akses, dan mesin CRUD
-└── wireframes/         Rancangan awal wireframe UI/UX
 ```
 
 ## Penyimpanan Data
@@ -105,4 +87,3 @@ Data disimpan di `localStorage` dengan awalan `wms_`: `wms_supplier`, `wms_baran
 - Aplikasi ini masih berupa prototype frontend tanpa backend server maupun database sungguhan. Pembatasan role dan password user hanya berlaku/tersimpan di browser (password belum di-hash), sehingga hanya cukup untuk keperluan demo.
 - Perubahan stok barang dilakukan melalui menu **Barang Masuk** dan **Barang Keluar**, sedangkan menu **Distribusi** mencatat proses pengiriman/distribusi.
 - Data barang atau supplier yang sudah tercatat pada transaksi tidak bisa langsung dihapus agar riwayat data tetap aman.
-- Foto pada halaman depan berasal dari sumber gambar stok; periksa lisensinya jika proyek dipakai di luar keperluan tugas.

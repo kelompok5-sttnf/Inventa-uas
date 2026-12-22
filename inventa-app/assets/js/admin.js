@@ -116,7 +116,7 @@ const Layout = {
     document.getElementById('sidebar').innerHTML = `
       <a href="dashboard.html" class="brand-link">
         <img
-          src="../assets/img/Logo.jpeg"
+          src="../assets/img/Logo inventa.jpg"
           alt="Logo Inventa"
           class="brand-image img-circle elevation-3"
           style="width:33px;height:33px;margin-left:.8rem;object-fit:contain;background:#fff"
